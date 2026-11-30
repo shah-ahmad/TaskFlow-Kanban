@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Task Flow — Kanban Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Task Flow home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>taskflow<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot" aria-hidden="true"></span> Your personal workspace</div>
+    </header>
+
+    <main class="main-content">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">WORKSPACE / MY TASKS</p>
+          <h1 id="page-title">Good work starts<br>with a <span>clear plan.</span></h1>
+          <p class="intro-copy">Capture what needs doing, then move each task forward.</p>
+        </div>
+        <div class="summary" aria-live="polite">
+          <div><strong id="active-count">0</strong><span>active tasks</span></div>
+          <span class="summary-divider" aria-hidden="true"></span>
+          <div><strong id="completed-count">0</strong><span>completed</span></div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Task controls">
+        <button class="add-button" id="open-form-button" type="button"><span aria-hidden="true">＋</span> Add a task</button>
+        <div class="filters">
+          <label class="search-box">
+            <span class="visually-hidden">Search task titles</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg>
+            <input id="search-input" type="search" placeholder="Search tasks..." autocomplete="off">
+          </label>
+          <label class="category-box">
+            <span class="visually-hidden">Filter by category</span>
+            <select id="category-filter">
+              <option value="all">All categories</option>
+              <option value="Development">Development</option>
+              <option value="Design">Design</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Research">Research</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="board" aria-label="Task board">
+        <section class="board-column todo-column" data-status="todo" aria-labelledby="todo-heading">
+          <header class="column-heading"><div class="column-title"><span class="column-marker"></span><h2 id="todo-heading">To do</h2></div><span class="column-count" id="count-todo">0</span></header>
+          <div class="task-list" id="list-todo" aria-live="polite"></div>
+        </section>
+        <section class="board-column progress-column" data-status="in-progress" aria-labelledby="progress-heading">
+          <header class="column-heading"><div class="column-title"><span class="column-marker"></span><h2 id="progress-heading">In progress</h2></div><span class="column-count" id="count-in-progress">0</span></header>
+          <div class="task-list" id="list-in-progress" aria-live="polite"></div>
+        </section>
+        <section class="board-column completed-column" data-status="completed" aria-labelledby="completed-heading">
+          <header class="column-heading"><div class="column-title"><span class="column-marker"></span><h2 id="completed-heading">Completed</h2></div><span class="column-count" id="count-completed">0</span></header>
+          <div class="task-list" id="list-completed" aria-live="polite"></div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>Small steps add up.</span><span>Tasks are saved in this browser.</span></footer>
+    </main>
+  </div>
+
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="form-heading">
+    <form id="task-form" class="task-form">
+      <div class="dialog-heading"><div><p class="eyebrow">NEW ITEM</p><h2 id="form-heading">Add a task</h2></div><button class="icon-button" id="close-form-button" type="button" aria-label="Close form">×</button></div>
+      <label class="field-label" for="task-title">Task title <span>Required</span></label>
+      <input class="form-control" id="task-title" name="title" type="text" maxlength="100" placeholder="e.g. Prepare project outline" required>
+      <label class="field-label" for="task-description">Description <span>Optional</span></label>
+      <textarea class="form-control" id="task-description" name="description" rows="3" maxlength="500" placeholder="Add a few details to help you get started..."></textarea>
+      <div class="field-row">
+        <div><label class="field-label" for="task-category">Category</label><select class="form-control" id="task-category" name="category" required><option value="Development">Development</option><option value="Design">Design</option><option value="Marketing">Marketing</option><option value="Research">Research</option><option value="Other">Other</option></select></div>
+        <div><label class="field-label" for="task-priority">Priority</label><select class="form-control" id="task-priority" name="priority" required><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select></div>
+      </div>
+      <div class="form-actions"><button class="cancel-button" id="cancel-form-button" type="button">Cancel</button><button class="add-button" type="submit">Create task <span aria-hidden="true">→</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
