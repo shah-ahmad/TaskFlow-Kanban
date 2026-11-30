@@ -146,6 +146,51 @@ function renderBoard() {
 
   document.querySelector('#active-count').textContent = tasks.filter((task) => task.status !== 'completed').length;
   document.querySelector('#completed-count').textContent = tasks.filter((task) => task.status === 'completed').length;
+  renderOtherPages();
+}
+
+function renderOtherPages() {
+  const taskList = document.querySelector('#all-tasks-list');
+  taskList.replaceChildren();
+  if (tasks.length === 0) {
+    const message = document.createElement('p');
+    message.className = 'page-empty';
+    message.textContent = 'No tasks yet. Add your first task.';
+    taskList.append(message);
+  } else {
+    tasks.forEach((task) => taskList.append(createTaskCard(task)));
+  }
+
+  const counts = STATUSES.map((status) => ({
+    label: STATUS_LABELS[status],
+    value: tasks.filter((task) => task.status === status).length
+  }));
+  const overview = document.querySelector('#overview-grid');
+  overview.replaceChildren();
+  counts.forEach(({ label, value }) => {
+    const card = document.createElement('article');
+    card.className = 'overview-card';
+    const number = document.createElement('strong');
+    number.textContent = value;
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    card.append(number, caption);
+    overview.append(card);
+  });
+}
+
+function showPage() {
+  const page = location.hash.slice(1) || 'dashboard';
+  const selectedPage = ['dashboard', 'tasks', 'overview', 'settings'].includes(page) ? page : 'dashboard';
+  document.querySelectorAll('.page-view').forEach((view) => {
+    view.hidden = view.dataset.page !== selectedPage;
+  });
+  document.querySelectorAll('[data-page-link]').forEach((link) => {
+    const isSelected = link.dataset.pageLink === selectedPage;
+    link.classList.toggle('is-active', isSelected);
+    if (isSelected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
 }
 
 function createEmptyState(isBoardEmpty) {
@@ -252,3 +297,8 @@ taskDialog.addEventListener('click', (event) => {
 });
 
 renderBoard();
+showPage();
+window.addEventListener('hashchange', showPage);
+document.querySelectorAll('.page-add-button').forEach((button) => {
+  button.addEventListener('click', openTaskDialog);
+});
