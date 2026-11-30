@@ -140,17 +140,38 @@ function renderBoard() {
     const list = lists[status];
     document.querySelector(`#count-${status}`).textContent = counts[status];
     if (list.childElementCount === 0) {
-      const message = document.createElement('p');
-      message.className = 'empty-state';
-      message.textContent = tasks.length === 0
-        ? 'Nothing here yet. Add a task to get started.'
-        : 'No tasks match these filters.';
-      list.append(message);
+      list.append(createEmptyState(tasks.length === 0));
     }
   });
 
   document.querySelector('#active-count').textContent = tasks.filter((task) => task.status !== 'completed').length;
   document.querySelector('#completed-count').textContent = tasks.filter((task) => task.status === 'completed').length;
+}
+
+function createEmptyState(isBoardEmpty) {
+  const state = document.createElement('div');
+  state.className = 'empty-state';
+
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 48 56');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.innerHTML = '<path d="M16 7h-5a4 4 0 0 0-4 4v37a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4V11a4 4 0 0 0-4-4h-5"/><rect x="15" y="3" width="18" height="9" rx="3"/><path d="m15 27 3 3 6-7m-9 16 3 3 6-7m4-7h6m-6 14h6"/>';
+
+  const heading = document.createElement('strong');
+  heading.textContent = isBoardEmpty ? 'Nothing here yet.' : 'No matching tasks.';
+  const message = document.createElement('p');
+  message.textContent = isBoardEmpty ? 'Add a task to get started.' : 'Try changing your search or category.';
+  state.append(icon, heading, message);
+
+  if (isBoardEmpty) {
+    const addButton = document.createElement('button');
+    addButton.className = 'empty-add-button';
+    addButton.type = 'button';
+    addButton.innerHTML = '<span aria-hidden="true">＋</span> Add a task';
+    addButton.addEventListener('click', openTaskDialog);
+    state.append(addButton);
+  }
+  return state;
 }
 
 function createTaskCard(task) {
@@ -215,10 +236,12 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2300);
 }
 
-document.querySelector('#open-form-button').addEventListener('click', () => {
+function openTaskDialog() {
   taskDialog.showModal();
   titleInput.focus();
-});
+}
+
+document.querySelector('#open-form-button').addEventListener('click', openTaskDialog);
 document.querySelector('#close-form-button').addEventListener('click', () => taskDialog.close());
 document.querySelector('#cancel-form-button').addEventListener('click', () => taskDialog.close());
 taskForm.addEventListener('submit', addTask);
