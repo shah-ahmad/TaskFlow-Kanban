@@ -16,6 +16,7 @@ const priorityInput = document.querySelector('#task-priority');
 const searchInput = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
 const toast = document.querySelector('#toast');
+const themeToggle = document.querySelector('#theme-toggle');
 
 let tasks = loadTasks();
 let toastTimer;
@@ -301,4 +302,13 @@ showPage();
 window.addEventListener('hashchange', showPage);
 document.querySelectorAll('.page-add-button').forEach((button) => {
   button.addEventListener('click', openTaskDialog);
+});
+themeToggle.checked = localStorage.getItem('taskflow.dark-mode') === 'true';
+document.body.classList.toggle('dark-mode', themeToggle.checked);
+themeToggle.addEventListener('change', () => {
+  document.body.classList.toggle('dark-mode', themeToggle.checked);
+  localStorage.setItem('taskflow.dark-mode', themeToggle.checked);
+});
+document.querySelector('.profile-button').addEventListener('click', () => {
+  showToast('You are using your personal workspace.');
 });
