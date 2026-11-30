@@ -1,4 +1,4 @@
-# Task Flow — Interactive Task Board
+# Task Flow: Interactive Task Board
 
 A small Kanban board built with HTML, CSS, and vanilla JavaScript. Create tasks, organize them into three workflow stages, and keep them saved in your browser.
 
